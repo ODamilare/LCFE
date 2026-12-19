@@ -6,14 +6,19 @@ import { Container } from "./Container";
 import { MarketHighlights } from "./MarketHighlights";
 
 type HeroProps = {
-  image?: string;
+  image?: string | null;
   imageAlt?: string;
 };
 
 export function Hero({
-  image = MEDIA.hero,
+  image,
   imageAlt = "Commodities and agricultural markets",
 }: HeroProps) {
+  const heroImage = image ?? MEDIA.hero;
+
+  // Keep the rest of your existing component here.
+
+
 
   return (
     <section className="grain relative overflow-hidden bg-forest-950 pb-24 pt-44 text-white sm:pt-52 lg:pb-32">
