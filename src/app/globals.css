@@ -26,3 +26,113 @@
   .hairline { @apply border-white/10; }
   .num { @apply font-mono tabular-nums; }
 }
+
+/* EKO GOLD PROMOTIONAL SECTION */
+
+.eko-gold-gradient {
+  background: linear-gradient(
+    110deg,
+    #fff1bd 0%,
+    #e7c36c 35%,
+    #b98532 65%,
+    #f7dfa0 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.eko-orbit-one {
+  animation: eko-orbit-rotate 35s linear infinite;
+}
+
+.eko-orbit-two {
+  animation: eko-orbit-rotate 25s linear infinite reverse;
+}
+
+.eko-orbit-dot {
+  animation: eko-dot-pulse 3s ease-in-out infinite;
+}
+
+.eko-orbit-delay {
+  animation-delay: 1.5s;
+}
+
+.eko-coin {
+  animation: eko-coin-float 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.eko-coin-shine {
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.35) 48%,
+    transparent 68%
+  );
+  transform: translateX(-120%);
+  animation: eko-coin-shine 5s ease-in-out infinite;
+}
+
+.eko-float {
+  animation: eko-label-float 5s ease-in-out infinite;
+}
+
+.eko-float-delayed {
+  animation-delay: 1.8s;
+}
+
+@keyframes eko-orbit-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eko-dot-pulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes eko-coin-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(5deg);
+  }
+}
+
+@keyframes eko-coin-shine {
+  0%, 35% {
+    transform: translateX(-120%);
+  }
+  70%, 100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes eko-label-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eko-orbit-one,
+  .eko-orbit-two,
+  .eko-orbit-dot,
+  .eko-coin,
+  .eko-coin-shine,
+  .eko-float {
+    animation: none !important;
+  }
+}

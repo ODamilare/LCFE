@@ -12,10 +12,34 @@ export interface Platform {
 const slot = "Directory slot reserved.Platfoem will be added upon commencement of project";
 
 export const PLATFORMS: Platform[] = [
-  { id: "trading", name: "Trading platform", category: "Trading", audience: "Members", summary: slot, href: null, confirmed: false },
-  { id: "member-portal", name: "Member portal", category: "Membership", audience: "Members", summary: slot, href: null, confirmed: false },
-  { id: "market-data", name: "Market data services", category: "Data", audience: "Participants and public", summary: slot, href: null, confirmed: false },
-  { id: "post-trade", name: "Clearing & settlement", category: "Post-trade", audience: "Members", summary: slot, href: null, confirmed: false },
-  { id: "delivery", name: "Warehousing & delivery", category: "Operations", audience: "Participants", summary: slot, href: null, confirmed: false },
-  { id: "client", name: "Client services", category: "Support", audience: "Clients", summary: slot, href: null, confirmed: false },
+  {
+    id: "fgn-import-export",
+    name: "FGN Import & Export Portal",
+    category: "Trade",
+    audience: "Importers and exporters",
+    summary:
+      "A portal supporting import and export-related activities and access to trade information.",
+    href: null,
+    confirmed: false,
+  },
+  {
+    id: "currency-converter",
+    name: "Currency Converter",
+    category: "Currency",
+    audience: "Market participants and the public",
+    summary:
+      "A currency conversion tool for viewing equivalent values across different currencies.",
+    href: null,
+    confirmed: false,
+  },
+  {
+    id: "market-plus",
+    name: "Market+ Show",
+    category: "Market Information",
+    audience: "Market participants and the public",
+    summary:
+      "A platform for market-related shows, insights and commodity market information.",
+    href: null,
+    confirmed: false,
+  },
 ];
