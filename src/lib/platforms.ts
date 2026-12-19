@@ -9,7 +9,7 @@ export interface Platform {
   summary: string; href: string | null; confirmed: boolean;
 }
 
-const slot = "Directory slot reserved. Add the platform description and URL in src/lib/platforms.ts.";
+const slot = "Directory slot reserved.Platfoem will be added upon commencement of project";
 
 export const PLATFORMS: Platform[] = [
   { id: "trading", name: "Trading platform", category: "Trading", audience: "Members", summary: slot, href: null, confirmed: false },
