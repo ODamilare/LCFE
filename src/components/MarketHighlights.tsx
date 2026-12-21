@@ -1,115 +1,113 @@
 
-"use client";
-
-import { useState } from "react";
-import { DATA_MODE, getSeries, getSnapshot } from "@/lib/sample-data";
-import { PriceChart } from "./PriceChart";
+import Link from "next/link";
+import { DATA_MODE, getSnapshot } from "@/lib/sample-data";
 
 export function MarketHighlights() {
-  const commodities = getSnapshot();
-  const visibleCommodities = commodities.slice(0, 4);
+  const commodities = getSnapshot().slice(0, 4);
 
-  const [selectedSymbol, setSelectedSymbol] = useState(
-    visibleCommodities[0]?.symbol ?? ""
-  );
-
-  const selected =
-    commodities.find((item) => item.symbol === selectedSymbol) ??
-    visibleCommodities[0];
-
-  if (!selected) return null;
+  if (!commodities.length) return null;
 
   return (
-    <div className="w-full max-w-[490px] border border-white/15 bg-white-950 p-4 shadow-2xl backdrop-blur-md sm:p-5">
-      {/* Compact heading */}
-      <div className="mb-4 flex items-center justify-between">
+    <div className="w-full max-w-[510px] border border-[#DCE4DD] bg-white shadow-[0_16px_45px_-25px_rgba(0,0,0,0.3)]">
+
+      {/* Header */}
+      <div className="flex items-center justify-between border-b border-[#E7ECE7] px-6 py-5">
         <div>
-          <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/45">
-            LCFE · Market watch
-          </p>
-          <h2 className="mt-1 text-base font-semibold text-white">
-            Commodity overview
-          </h2>
-        </div>
-
-        <span className="text-[9px] font-medium text-white/45">
-          {commodities.length} markets
-        </span>
-      </div>
-
-      {/* Compact commodity selector */}
-      <div className="grid grid-cols-2 gap-2">
-        {visibleCommodities.map((item) => {
-          const active = item.symbol === selected.symbol;
-
-          return (
-            <button
-              key={item.symbol}
-              type="button"
-              onClick={() => setSelectedSymbol(item.symbol)}
-              aria-pressed={active}
-              className={`min-w-0 border p-2.5 text-left transition-colors ${
-                active
-                  ? "border-[#48C78E]/60 bg-[#037537]/30"
-                  : "border-white/10 bg-white/[0.035] hover:bg-white/[0.08]"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-[9px] font-bold uppercase tracking-wider text-white/55">
-                  {item.symbol}
-                </span>
-                <span
-                  className={`text-[10px] font-semibold ${
-                    item.chg >= 0 ? "text-emerald-400" : "text-rose-400"
-                  }`}
-                >
-                  {item.chg >= 0 ? "+" : ""}
-                  {item.chgPct.toFixed(2)}%
-                </span>
-              </div>
-
-              <p className="mt-1 truncate text-xs font-semibold text-white">
-                {item.name}
-              </p>
-
-              <p className="num mt-1 text-sm text-white/85">
-                {item.last.toLocaleString(undefined, {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                })}
-              </p>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Selected commodity chart */}
-      <div className="mt-4 border-t border-white/10 pt-3">
-        <div className="mb-2 flex items-center justify-between">
-          <div>
-            <p className="text-[9px] uppercase tracking-wider text-white/40">
-              Selected performance
-            </p>
-            <p className="mt-1 text-xs font-semibold text-white">
-              {selected.name}
+          <div className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#087A45]" />
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#526258]">
+              LCFE Market Overview
             </p>
           </div>
-
-          <span className="text-[9px] text-white/40">3 months</span>
+          <p className="mt-1.5 text-sm text-[#89938B]">
+            A snapshot of selected commodities
+          </p>
         </div>
 
-        <PriceChart
-          compact
-          data={getSeries(selected.symbol, "3M")}
-          label={`${selected.name}, 3 months`}
-        />
+        <span className="text-2xl text-[#037537]">↗</span>
       </div>
 
-      {DATA_MODE === "sample" && (
-        <p className="mt-3 border-t border-white/10 pt-3 text-[9px] text-white/45">
-          Sample market information · Not live exchange prices
+      {/* Market summary */}
+      <div className="px-6 py-5">
+        <div className="mb-5 flex items-center justify-between">
+          <h2 className="text-xl font-semibold tracking-tight text-[#17271D]">
+            Commodity prices
+          </h2>
+
+          <span className="text-xs font-medium text-[#89938B]">
+            NGN
+          </span>
+        </div>
+
+        <div className="divide-y divide-[#E7ECE7]">
+          {commodities.map((item) => {
+            const positive = item.chg >= 0;
+
+            return (
+              <div
+                key={item.symbol}
+                className="flex items-center justify-between gap-4 py-5 first:pt-2 last:pb-2"
+              >
+                <div className="min-w-0">
+                  <p className="truncate text-base font-semibold text-[#17271D] sm:text-lg">
+                    {item.name}
+                  </p>
+                  <p className="mt-1 text-xs font-medium uppercase tracking-wider text-[#89938B]">
+                    {item.symbol}
+                  </p>
+                </div>
+
+                <div className="shrink-0 text-right">
+                  <p className="text-lg font-semibold tracking-tight text-[#17271D] sm:text-xl">
+                    {item.last.toLocaleString(undefined, {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    })}
+                  </p>
+
+                  <p
+                    className={`mt-1 text-sm font-semibold ${
+                      positive ? "text-[#087A45]" : "text-[#B54747]"
+                    }`}
+                  >
+                    {positive ? "+" : ""}
+                    {item.chgPct.toFixed(2)}%
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div className="flex flex-col gap-4 bg-[#F3F7F3] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-sm font-semibold text-[#263D2D]">
+            Explore the commodity market
+          </p>
+          <p className="mt-1 text-xs text-[#78867B]">
+            View prices and market information.
+          </p>
+        </div>
+
+        <Link
+          href="/market-data"
+          className="inline-flex shrink-0 items-center justify-center gap-3 bg-[#037537] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#025C2B]"
+        >
+          View Market Data
+          <span aria-hidden="true">↗</span>
+        </Link>
+      </div>
+
+      {/* Data disclaimer */}
+      <div className="px-6 py-3">
+        <p className="text-[11px] leading-5 text-[#89938B]">
+          {DATA_MODE === "sample"
+            ? "Illustrative sample figures. Not official exchange prices."
+            : "Market information is subject to source availability."}
         </p>
-      )}
+      </div>
     </div>
   );
 }

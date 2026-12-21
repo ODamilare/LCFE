@@ -27,13 +27,12 @@ export function HeroBackground({
 
   if (images.length === 0) {
     return (
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#07351F] via-[#062A19] to-[#03180F]" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#164C30] via-[#0D3B25] to-[#082D1D]" />
     );
   }
 
   return (
-    <div className="absolute inset-0 -z-10 overflow-hidden bg-[#062A19]">
-
+    <div className="absolute inset-0 -z-10 overflow-hidden bg-[#164C30]">
       {images.map((src, index) => (
         <div
           key={`${src}-${index}`}
@@ -52,17 +51,16 @@ export function HeroBackground({
         </div>
       ))}
 
-      {/* Deep green contrast layer */}
-      <div className="absolute inset-0 bg-[#031C11]/65" />
+      {/* Balanced overall green tint */}
+<div className="absolute inset-0 bg-[#082D1D]/25" />
 
-      {/* Stronger left-side contrast for the headline */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#031C11]/95 via-[#062A19]/75 to-[#062A19]/35" />
+{/* Stronger contrast behind the headline */}
+<div className="absolute inset-0 bg-gradient-to-r from-[#082D1D]/60 via-[#082D1D]/35 to-[#082D1D]/10" />
 
-      {/* Bottom depth */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#031C11]/90 via-transparent to-[#031C11]/20" />
-
+{/* Gentle bottom shading */}
+<div className="absolute inset-0 bg-gradient-to-t from-[#082D1D]/50 via-transparent to-[#082D1D]/10" />
       {/* Subtle visual texture */}
-      <div className="absolute inset-0 opacity-[0.08] [background-image:linear-gradient(rgba(255,255,255,0.15)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.15)_1px,transparent_1px)] [background-size:72px_72px]" />
+      <div className="absolute inset-0 opacity-[0.04] [background-image:linear-gradient(rgba(255,255,255,0.15)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.15)_1px,transparent_1px)] [background-size:72px_72px]" />
 
       {/* Slide indicators */}
       {images.length > 1 && (
@@ -83,7 +81,6 @@ export function HeroBackground({
           ))}
         </div>
       )}
-
     </div>
   );
 }

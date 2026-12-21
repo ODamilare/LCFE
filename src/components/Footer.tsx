@@ -5,114 +5,86 @@ import { DATA_MODE } from "@/lib/sample-data";
 import { Container } from "./Container";
 import { FooterLogo } from "./Logo";
 
-const heading =
-  "mb-4 text-[11px] font-bold uppercase tracking-[0.12em] text-white";
-
-const footerLink =
-  "text-[12px] leading-6 text-white/70 transition-colors hover:text-white";
-
-const directories = [
+const columns = [
   {
     title: "Markets",
     links: [
-      { label: "Market Data Centre", href: "/market-data" },
-      { label: "Products", href: "/products" },
-      { label: "Eko Gold Coin", href: "/eko-gold-coin" },
-      { label: "Debt instruments", href: "/debt-instruments" },
-      { label: "Market reports", href: "/bulletin" },
-      { label: "Warehouses", href: "/warehouses" },
+      ["Market Data", "/market-data"],
+      ["Products", "/products"],
+      ["Eko Gold Coin", "/eko-gold-coin"],
+      ["Market Reports", "/bulletin"],
+      ["Warehouses", "/warehouses"],
     ],
   },
   {
     title: "Trading",
     links: [
-      { label: "How to trade", href: "/how-trading-works" },
-      { label: "Find a broker", href: "/find-a-broker" },
-      {
-        label: "Documents and procedures",
-        href: "/how-trading-works#documents",
-      },
-      {
-        label: "Warehouse receipts",
-        href: "/how-trading-works#receipts",
-      },
-      { label: "Verify a warehouse receipt", href: "/#verify" },
-      { label: "Trading FAQ", href: "/faq" },
+      ["How to Trade", "/how-trading-works"],
+      ["Dealing Member Firms", "/find-a-broker"],
+      ["Warehouse Receipts", "/how-trading-works#receipts"],
+      ["Trading FAQ", "/faq"],
     ],
   },
   {
     title: "Membership",
     links: [
-      { label: "Membership categories", href: "/membership" },
-      { label: "Apply for membership", href: "/apply" },
-      {
-        label: "Member services and resources",
-        href: "/membership#services",
-      },
-      { label: "Member notices", href: "/membership#notices" },
-      { label: "Member directory", href: "/find-a-broker" },
-      { label: "Member portal", href: "/login" },
+      ["Membership", "/membership"],
+      ["Apply to Join", "/apply"],
+      ["Member Directory", "/find-a-broker"],
+      ["Member Portal", "/login"],
     ],
   },
   {
-    title: "Company",
+    title: "About LCFE",
     links: [
-      { label: "The Exchange", href: "/about" },
-      { label: "Leadership", href: "/about#leadership" },
-      { label: "Regulation and disclosures", href: "/regulation" },
-      { label: "Careers", href: "/careers" },
-      { label: "Media", href: "/media" },
-      { label: "Digital platforms", href: "/platforms" },
-      { label: "Weekly bulletin", href: "/bulletin" },
+      ["About the Exchange", "/about"],
+      ["Regulation", "/regulation"],
+      ["Careers", "/careers"],
+      ["Media", "/media"],
+      ["Contact", "/contact"],
     ],
-  },
-];
-
-const offices = [
-  {
-    name: "Lagos Head Office",
-    address:
-      "1st Floor, Niger House, UAC Building, 1–5 Odunlami Street, Marina, Lagos.",
-    map: "https://maps.google.com/?q=Niger+House+Odunlami+Street+Marina+Lagos",
-  },
-  {
-    name: "Abuja Office",
-    address:
-      "2nd Floor, Left Wing, Labour House, behind the Federal Ministry of Finance, Central Business District, Abuja.",
-    map: "https://maps.google.com/?q=Labour+House+Central+Business+District+Abuja",
   },
 ];
 
 export function Footer() {
   return (
-    <footer className="relative bg-[#075B32] text-white">
+    <footer className="bg-[#037537] text-white">
       <Container>
-        {/* Main footer information */}
-        <div className="grid gap-8 border-b border-white/20 py-10 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr] lg:gap-8">
-          {/* Brand and description */}
-          <div className="lg:pr-5">
-          <FooterLogo />
+        {/* MAIN FOOTER */}
+        <div className="grid grid-cols-2 gap-x-8 gap-y-8 border-b border-white/25 py-8 sm:grid-cols-3 lg:grid-cols-[1.3fr_repeat(4,1fr)] lg:gap-10 lg:py-9">
 
-            <p className="mt-5 max-w-xs text-[12px] leading-6 text-white/75">
-              A private commodities exchange licensed and regulated by the
-              Securities and Exchange Commission, Nigeria, since 14 June 2019.
+          {/* BRAND */}
+          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
+            <FooterLogo />
+
+            <p className="mt-3 max-w-[280px] text-[13px] leading-6 text-white/90">
+              Connecting Nigeria's commodities markets through transparent,
+              efficient and accessible exchange infrastructure.
             </p>
 
-            <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/90">
-              Lagos Commodities and Futures Exchange
-            </p>
+            <a
+              href="mailto:info@lcfe.ng"
+              className="mt-3 inline-block text-[13px] font-semibold text-[#FFE3A3] transition hover:text-white"
+            >
+              info@lcfe.ng
+            </a>
           </div>
 
-          {/* Navigation directories */}
-          {directories.map((directory) => (
-            <div key={directory.title}>
-              <h2 className={heading}>{directory.title}</h2>
+          {/* NAVIGATION */}
+          {columns.map((column) => (
+            <div key={column.title}>
+              <h3 className="mb-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFE3A3]">
+                {column.title}
+              </h3>
 
-              <ul className="space-y-1">
-                {directory.links.map((item) => (
-                  <li key={item.label}>
-                    <Link href={item.href} className={footerLink}>
-                      {item.label}
+              <ul className="space-y-1.5">
+                {column.links.map(([label, href]) => (
+                  <li key={label}>
+                    <Link
+                      href={href}
+                      className="text-[13px] font-medium leading-6 text-white transition-colors hover:text-[#FFE3A3]"
+                    >
+                      {label}
                     </Link>
                   </li>
                 ))}
@@ -121,78 +93,32 @@ export function Footer() {
           ))}
         </div>
 
-        {/* Contact and office information */}
-        <div className="grid gap-8 border-b border-white/20 py-8 md:grid-cols-[0.8fr_1.2fr]">
-          {/* Client support */}
-          <div>
-            <h2 className={heading}>Client support</h2>
+        {/* CONTACT STRIP */}
+        <div className="flex flex-col gap-3 border-b border-white/25 py-4 text-[13px] font-medium text-white/90 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <a
+              href="tel:+2349150009000"
+              className="transition hover:text-[#FFE3A3]"
+            >
+              +234 915 000 9000
+            </a>
 
-            <p className="text-[12px] leading-6 text-white/70">
-              Monday to Friday · 8:00 AM to 5:00 PM WAT
-            </p>
+            <a
+              href="tel:+2349150008000"
+              className="transition hover:text-[#FFE3A3]"
+            >
+              +234 915 000 8000
+            </a>
 
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-semibold">
-              <a href="tel:+2349150009000" className="hover:text-white/75">
-                +234 915 000 9000
-              </a>
-              <a href="tel:+2349150008000" className="hover:text-white/75">
-                +234 915 000 8000
-              </a>
-            </div>
-
-            <div className="mt-3 flex flex-wrap gap-4 text-[12px]">
-              <a
-                href="mailto:info@lcfe.ng"
-                className="text-white/75 underline underline-offset-4 hover:text-white"
-              >
-                info@lcfe.ng
-              </a>
-
-              <Link
-                href="/contact"
-                className="text-white/75 underline underline-offset-4 hover:text-white"
-              >
-                Support options
-              </Link>
-            </div>
+            <span>Lagos, Nigeria</span>
           </div>
 
-          {/* Offices */}
-          <div>
-            <h2 className={heading}>Our offices</h2>
-
-            <div className="grid gap-6 sm:grid-cols-2">
-              {offices.map((office) => (
-                <div key={office.name}>
-                  <h3 className="text-[12px] font-semibold text-white">
-                    {office.name}
-                  </h3>
-
-                  <p className="mt-2 text-[11px] leading-5 text-white/70">
-                    {office.address}
-                  </p>
-
-                  <p className="mt-2 text-[11px] text-white/65">
-                    Monday to Friday · 8:00 AM to 5:00 PM
-                  </p>
-
-                  <a
-                    href={office.map}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-block text-[11px] font-semibold text-white underline underline-offset-4 hover:text-white/70"
-                  >
-                    Open in Maps ↗
-                  </a>
-                </div>
-              ))}
-            </div>
-          </div>
+          <span>Monday – Friday · 8:00 AM – 5:00 PM WAT</span>
         </div>
 
-        {/* Legal and copyright */}
-        <div className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[11px] text-white/70">
+        {/* LEGAL */}
+        <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs font-medium text-white/85">
             © {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>
 
@@ -201,7 +127,7 @@ export function Footer() {
               <Link
                 key={item}
                 href={`/legal/${item}`}
-                className="text-[11px] capitalize text-white/70 hover:text-white"
+                className="text-xs font-medium capitalize text-white/85 transition hover:text-[#FFE3A3]"
               >
                 {item}
               </Link>
@@ -209,15 +135,12 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Sample data disclaimer */}
+        {/* SAMPLE DATA DISCLAIMER */}
         {DATA_MODE === "sample" && (
-          <div className="border-t border-white/15 py-4">
-            <p className="text-[10px] leading-5 text-white/55">
-              Market figures on this website are illustrative sample data
-              until live feeds are connected. They do not represent official
-              LCFE prices, volumes or activity.
-            </p>
-          </div>
+          <p className="border-t border-white/20 py-3 text-xs leading-5 text-white/85">
+            Market figures are illustrative sample data and do not represent
+            official LCFE prices or trading activity.
+          </p>
         )}
       </Container>
     </footer>

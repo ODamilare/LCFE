@@ -6,13 +6,15 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { Container } from "./Container";
 import { Logo } from "./Logo";
 import { TickerTape } from "./TickerTape";
 import { Chevron, Close, Menu } from "./Icons";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const path = usePathname();
 
   useEffect(() => {
@@ -24,13 +26,19 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    setMobileOpen(false);
+    setMobileExpanded(null);
+  }, [path]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        setMobileExpanded(null);
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -39,260 +47,370 @@ export function Header() {
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
     };
-  }, [open]);
+  }, [mobileOpen]);
 
-  const active = (href: string) =>
+  const isActive = (href: string) =>
     path === href || (href !== "/" && path.startsWith(href));
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-white">
 
-      {/* Top information bar */}
-      <div className="hidden border-b border-black/[0.07] bg-[#fafafa] md:block">
-        <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-between px-6 text-[10px] font-medium tracking-[0.12em] text-black/60 lg:px-12">
-
-          <div className="flex items-center gap-5">
-            <span className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#037537]" />
-              LAGOS COMMODITIES & FUTURES EXCHANGE
-            </span>
-
-            <span className="h-3 w-px bg-black/15" />
-
-            <span>LAGOS, NIGERIA</span>
-          </div>
+      {/* TOP INFORMATION BAR */}
+      <div className="hidden border-b border-[#E4EAE5] bg-[#F5F8F5] md:block">
+        <Container className="flex h-[32px] items-center justify-between gap-6">
 
           <div className="flex items-center gap-5">
             <Link
-              href="/markets"
-              className="transition-colors hover:text-[#037537]"
+              href="/market-data"
+              className="flex shrink-0 items-center gap-2 text-[11px] font-extrabold tracking-[0.04em] text-[#174C2C] transition hover:text-[#037537]"
             >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#72A982] opacity-40" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#037537]" />
+              </span>
               MARKET INFORMATION
             </Link>
 
-            <span className="h-3 w-px bg-black/15" />
+            <span className="h-3.5 w-px shrink-0 bg-[#D7E0D8]" />
 
             <Link
-              href="/contact"
-              className="transition-colors hover:text-[#037537]"
+              href="/regulation"
+              className="whitespace-nowrap text-[11px] font-semibold text-[#58665D] transition hover:text-[#037537]"
             >
-              GET IN TOUCH
+              Regulated by the Securities and Exchange Commission
             </Link>
           </div>
-        </div>
+
+          <div className="flex shrink-0 items-center gap-4">
+            <a
+              href="mailto:info@lcfe.ng"
+              className="whitespace-nowrap text-[11px] font-semibold text-[#58665D] transition hover:text-[#037537]"
+            >
+              info@lcfe.ng
+            </a>
+
+            <span className="h-3.5 w-px bg-[#D7E0D8]" />
+
+            <a
+              href="tel:+2349150009000"
+              className="whitespace-nowrap text-[11px] font-semibold text-[#58665D] transition hover:text-[#037537]"
+            >
+              +234 915 000 9000
+            </a>
+
+            <Link
+              href="/login"
+              className="flex h-[25px] shrink-0 items-center gap-2 bg-[#E2EEE4] px-3 text-[10px] font-extrabold tracking-[0.05em] text-[#174C2C] transition hover:bg-[#D4E6D8]"
+            >
+              MEMBER PORTAL
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </Container>
       </div>
 
-      {/* Main navigation */}
+      {/* MAIN BRAND AND NAVIGATION */}
       <div
         className={cn(
-          "border-b border-black/[0.08] bg-white transition-all duration-300",
-          scrolled ? "shadow-lg shadow-black/[0.06]" : ""
+          "relative border-b border-[#E7ECE8] bg-white transition-shadow duration-300",
+          scrolled && "shadow-[0_8px_24px_rgba(15,45,27,0.08)]"
         )}
       >
-        <div
+        <Container
           className={cn(
-            "mx-auto flex max-w-[1440px] items-center justify-between px-5 transition-all duration-300 sm:px-8 lg:px-12",
-            scrolled ? "h-[68px]" : "h-[82px]"
+            "flex items-center justify-between gap-4 transition-all duration-300 xl:gap-6",
+            scrolled ? "h-[68px]" : "h-[76px]"
           )}
         >
-          {/* LCFE logo */}
-          <div className="shrink-0">
-            <Logo />
-          </div>
 
-          {/* Desktop navigation */}
-          <nav aria-label="Primary navigation" className="hidden lg:block">
-            <ul className="flex items-center gap-0.5">
+          {/* BRAND */}
+          <Link
+            href="/"
+            aria-label="LCFE homepage"
+            className="relative -left-1 flex shrink-0 items-center sm:-left-2"
+          >
+            <Logo />
+          </Link>
+
+          {/* DESKTOP NAVIGATION */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden h-full min-w-0 flex-1 items-center justify-center lg:flex"
+          >
+            <ul className="flex h-full items-center justify-center whitespace-nowrap">
               {NAV.map((item) => (
-                <li key={item.href} className="group relative">
+                <li
+                  key={item.href}
+                  className="group static flex h-full shrink-0 items-center"
+                >
                   <Link
                     href={item.href}
-                    aria-current={active(item.href) ? "page" : undefined}
+                    aria-current={isActive(item.href) ? "page" : undefined}
                     className={cn(
-                      "relative inline-flex items-center gap-2 px-3.5 py-3 text-[12px] font-semibold tracking-wide transition-colors duration-200",
-                      active(item.href)
+                      "relative flex h-full shrink-0 items-center gap-1.5 px-3 text-[14px] font-semibold tracking-[-0.01em] transition-colors xl:gap-2 xl:px-3.5 2xl:px-4",
+                      isActive(item.href)
                         ? "text-[#037537]"
-                        : "text-black/80 hover:text-[#037537]"
+                        : "text-[#344139] hover:text-[#037537]"
                     )}
                   >
                     {item.label}
 
-                    {item.children && (
-                      <Chevron
-                        width={13}
-                        height={13}
-                        className="opacity-60 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
-                      />
-                    )}
+                    <Chevron
+                      width={12}
+                      height={12}
+                      className="shrink-0 opacity-60 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+                    />
 
-                    {active(item.href) && (
-                      <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#037537]" />
+                    {isActive(item.href) && (
+                      <span className="absolute bottom-0 left-3 right-3 h-[3px] rounded-t-full bg-[#037537]" />
                     )}
                   </Link>
 
-                  {/* Dropdown */}
-                  {item.children && (
-                    <div className="invisible absolute left-0 top-full z-50 w-[260px] translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                      <div className="border border-black/[0.08] bg-white p-3 shadow-xl shadow-black/10">
-                        <div className="mb-2 border-b border-black/[0.07] px-3 pb-3">
-                          <p className="text-[9px] font-bold tracking-[0.16em] text-[#037537]">
-                            EXPLORE LCFE
+                  {/* DESKTOP MEGA MENU */}
+                  <div className="invisible absolute left-0 right-0 top-full z-50 translate-y-1 border-t border-[#E7ECE8] bg-white opacity-0 shadow-[0_16px_32px_-14px_rgba(0,0,0,0.18)] transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+
+                    <Container className="py-5">
+
+                      <div className="mb-4 flex items-center justify-between gap-6 border-b border-[#E8EDE9] pb-3">
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-extrabold tracking-[0.14em] text-[#037537]">
+                            LAGOS COMMODITIES & FUTURES EXCHANGE
                           </p>
-                          <p className="mt-1 text-xs text-black/50">
-                            Discover more about the exchange
-                          </p>
+
+                          <div className="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                            <h2 className="text-xl font-bold leading-tight tracking-tight text-[#123D27]">
+                              {item.label}
+                            </h2>
+
+                            <p className="text-[12px] font-medium text-[#68766C]">
+                              {item.description}
+                            </p>
+                          </div>
                         </div>
 
-                        <ul>
-                          {item.children.map((child) => (
-                            <li key={child.href}>
-                              <Link
-                                href={child.href}
-                                className="group/link flex items-center justify-between px-3 py-3 text-[12px] font-medium text-black/75 transition-colors hover:bg-[#037537]/[0.05] hover:text-[#037537]"
-                              >
-                                {child.label}
-                                <span className="translate-x-[-4px] opacity-0 transition-all group-hover/link:translate-x-0 group-hover/link:opacity-100">
-                                  →
-                                </span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
+                        <Link
+                          href={item.href}
+                          className="inline-flex shrink-0 items-center gap-2 text-[12px] font-extrabold text-[#037537] transition hover:text-[#025A2A]"
+                        >
+                          View all
+                          <span aria-hidden="true">↗</span>
+                        </Link>
                       </div>
-                    </div>
-                  )}
+
+                      <div
+                        className="grid gap-x-9"
+                        style={{
+                          gridTemplateColumns: `repeat(${item.groups.length}, minmax(0, 1fr))`,
+                        }}
+                      >
+                        {item.groups.map((group) => (
+                          <div key={group.title} className="min-w-0">
+                            <h3 className="mb-2 border-b border-[#E9EEEA] pb-2 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#53645A]">
+                              {group.title}
+                            </h3>
+
+                            <ul className="space-y-0.5">
+                              {group.items.map((child) => (
+                                <li key={child.href + child.label}>
+                                  <Link
+                                    href={child.href}
+                                    className="group/link block rounded-sm px-2 py-2 transition-colors hover:bg-[#F5F8F5]"
+                                  >
+                                    <span className="block text-[14px] font-bold leading-tight text-[#263B30] group-hover/link:text-[#037537]">
+                                      {child.label}
+                                    </span>
+
+                                    <span className="mt-1 block text-[11px] font-medium leading-relaxed text-[#68766C]">
+                                      {child.description}
+                                    </span>
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+
+                    </Container>
+                  </div>
                 </li>
               ))}
             </ul>
           </nav>
 
-          {/* Right side actions */}
-          <div className="hidden items-center gap-4 lg:flex">
-            <div className="hidden xl:block">
-              <p className="text-[9px] font-semibold tracking-[0.15em] text-black/40">
-                HAVE AN ENQUIRY?
-              </p>
-              <p className="mt-0.5 text-[11px] font-semibold text-black">
-                Talk to our team
-              </p>
-            </div>
-
+          {/* CONTACT CTA */}
+          <div className="hidden shrink-0 lg:block">
             <Link
               href="/contact"
-              className="group inline-flex h-11 items-center gap-4 bg-[#037537] px-5 text-[11px] font-bold tracking-[0.08em] text-white transition-all duration-200 hover:bg-[#025a2a]"
+              className="inline-flex h-[42px] items-center justify-center gap-2 bg-[#037537] px-5 text-[12px] font-extrabold tracking-[0.05em] text-white shadow-[0_5px_14px_rgba(3,117,55,0.14)] transition hover:-translate-y-0.5 hover:bg-[#025A2A]"
             >
               CONTACT US
-              <span className="transition-transform duration-200 group-hover:translate-x-1">
-                →
-              </span>
+              <span aria-hidden="true">↗</span>
             </Link>
           </div>
 
-          {/* Mobile menu button */}
+          {/* MOBILE MENU BUTTON */}
           <button
             type="button"
-            className="flex h-11 w-11 items-center justify-center border border-black/10 text-black transition-colors hover:border-[#037537] hover:text-[#037537] lg:hidden"
-            aria-expanded={open}
+            onClick={() => setMobileOpen((value) => !value)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((value) => !value)}
+            className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#DCE4DD] text-[#123D27] transition hover:border-[#037537] hover:bg-[#F5F8F5] hover:text-[#037537] lg:hidden"
           >
-            {open ? (
+            {mobileOpen ? (
               <Close width={22} height={22} />
             ) : (
               <Menu width={22} height={22} />
             )}
           </button>
-        </div>
+
+        </Container>
       </div>
 
-      {/* Market ticker */}
-      <div className="border-b border-black/[0.06] bg-white">
-        <TickerTape />
-      </div>
+      {/* MARKET TICKER */}
+      <TickerTape />
 
-      {/* Mobile navigation */}
+      {/* MOBILE NAVIGATION */}
       <div
+        id="mobile-nav"
+        aria-hidden={!mobileOpen}
         className={cn(
-          "fixed inset-0 z-[-1] overflow-y-auto bg-white transition-all duration-300 lg:hidden",
-          open
+          "fixed inset-x-0 bottom-0 z-40 overflow-y-auto bg-white transition-all duration-300 lg:hidden",
+          scrolled ? "top-[116px]" : "top-[124px]",
+          mobileOpen
             ? "visible translate-y-0 opacity-100"
-            : "invisible -translate-y-3 opacity-0"
+            : "invisible -translate-y-2 opacity-0"
         )}
-        aria-hidden={!open}
       >
-        <nav
-          id="mobile-nav"
-          aria-label="Mobile navigation"
-          className="min-h-full px-6 pb-10 pt-36 sm:px-10"
-        >
-          <div className="mb-8 border-b border-black/10 pb-5">
-            <p className="text-[10px] font-bold tracking-[0.18em] text-[#037537]">
+        <Container className="pb-8 pt-5">
+
+          {/* MOBILE INTRO */}
+          <div className="mb-4 border-b border-[#E8ECE9] pb-4">
+            <p className="text-[11px] font-extrabold tracking-[0.13em] text-[#037537]">
               LAGOS COMMODITIES & FUTURES EXCHANGE
             </p>
-            <p className="mt-2 text-sm text-black/50">
-              Connecting markets. Creating opportunities.
+
+            <p className="mt-1.5 text-[13px] font-medium leading-relaxed text-[#66736A]">
+              Commodity trading, market information and exchange services.
             </p>
           </div>
 
-          <ul>
-            {NAV.map((item, index) => (
-              <li
-                key={item.href}
-                className="border-b border-black/[0.08] py-4"
-              >
-                <Link
-                  href={item.href}
-                  className={cn(
-                    "flex items-center justify-between font-display text-xl transition-colors hover:text-[#037537]",
-                    active(item.href)
-                      ? "text-[#037537]"
-                      : "text-black"
-                  )}
-                >
-                  <span>{item.label}</span>
-                  <span className="text-sm text-black/30">
-                    0{index + 1}
-                  </span>
-                </Link>
+          {/* MOBILE LINKS */}
+          <ul className="divide-y divide-[#E8ECE9]">
+            {NAV.map((item) => {
+              const expanded = mobileExpanded === item.label;
 
-                {item.children && (
-                  <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
-                    {item.children.map((child) => (
-                      <li key={child.href}>
-                        <Link
-                          href={child.href}
-                          className="text-[13px] text-black/55 transition-colors hover:text-[#037537]"
-                        >
-                          {child.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
+              return (
+                <li key={item.href} className="py-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <Link
+                        href={item.href}
+                        className={cn(
+                          "text-[16px] font-extrabold tracking-tight",
+                          isActive(item.href)
+                            ? "text-[#037537]"
+                            : "text-[#203B2B]"
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+
+                      <p className="mt-0.5 text-[12px] font-medium leading-relaxed text-[#68766C]">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      aria-label={`${expanded ? "Collapse" : "Expand"} ${item.label}`}
+                      aria-expanded={expanded}
+                      onClick={() =>
+                        setMobileExpanded(expanded ? null : item.label)
+                      }
+                      className="flex h-10 w-10 shrink-0 items-center justify-center text-[#526057]"
+                    >
+                      <Chevron
+                        width={19}
+                        height={19}
+                        className={cn(
+                          "transition-transform",
+                          expanded && "rotate-180"
+                        )}
+                      />
+                    </button>
+                  </div>
+
+                  {expanded && (
+                    <div className="mt-3 space-y-4 border-l-2 border-[#DCEBDD] pl-4">
+                      {item.groups.map((group) => (
+                        <div key={group.title}>
+                          <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#53645A]">
+                            {group.title}
+                          </p>
+
+                          <ul className="space-y-2">
+                            {group.items.map((child) => (
+                              <li key={child.href + child.label}>
+                                <Link
+                                  href={child.href}
+                                  className="group block rounded-sm py-0.5"
+                                >
+                                  <span className="block text-[14px] font-bold text-[#263B30] transition-colors group-hover:text-[#037537]">
+                                    {child.label}
+                                  </span>
+
+                                  <span className="mt-0.5 block text-[12px] font-medium leading-relaxed text-[#68766C]">
+                                    {child.description}
+                                  </span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
 
-          <div className="mt-8">
-            <Link
-              href="/contact"
-              className="flex h-14 items-center justify-between bg-[#037537] px-5 text-xs font-bold tracking-[0.12em] text-white transition-colors hover:bg-[#025a2a]"
+          {/* MOBILE CONTACT CTA */}
+          <Link
+            href="/contact"
+            className="mt-5 flex h-12 items-center justify-between bg-[#037537] px-4 text-[13px] font-extrabold tracking-wide text-white transition hover:bg-[#025A2A]"
+          >
+            CONTACT THE EXCHANGE
+            <span aria-hidden="true">↗</span>
+          </Link>
+
+          {/* MOBILE CONTACT DETAILS */}
+          <div className="mt-6 space-y-2.5 border-t border-[#E8ECE9] pt-5">
+            <a
+              href="mailto:info@lcfe.ng"
+              className="block text-[13px] font-semibold text-[#526057]"
             >
-              CONTACT THE EXCHANGE
-              <span className="text-lg">→</span>
+              info@lcfe.ng
+            </a>
+
+            <a
+              href="tel:+2349150009000"
+              className="block text-[13px] font-semibold text-[#526057]"
+            >
+              +234 915 000 9000
+            </a>
+
+            <Link
+              href="/login"
+              className="block text-[13px] font-extrabold text-[#037537]"
+            >
+              Member Portal ↗
             </Link>
           </div>
 
-          <div className="mt-10 border-t border-black/10 pt-5">
-            <p className="text-[10px] font-semibold tracking-[0.14em] text-black/40">
-              LAGOS, NIGERIA
-            </p>
-            <p className="mt-2 text-xs text-black/50">
-              Lagos Commodities & Futures Exchange
-            </p>
-          </div>
-        </nav>
+        </Container>
       </div>
     </header>
   );
